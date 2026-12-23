@@ -1,0 +1,74 @@
+---
+import { Picture } from 'astro:assets';
+import Icon from './Icon.astro';
+import { projects } from '../data/site';
+---
+
+<section class="index" id="work" data-scene data-shape="cube" data-ground="#0b0f2b">
+  <div class="index__grid wrap">
+    <div class="index__text">
+      <h2 class="title">Five products, all live</h2>
+      <ul class="index__list" data-index>
+        {projects.map((p) => (
+          <li>
+            <a href={`#${p.slug}`} data-shape={p.shape} data-ground={p.color}>
+              <b>{p.name}</b><span>{p.category}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="index__slot slot" data-slot data-grab></div>
+  </div>
+</section>
+
+{projects.map((p) => (
+  <article class="proj" id={p.slug} style={`--own:${p.color}`} data-scene data-shape={p.shape} data-ground={p.color} data-ink>
+    <div class="proj__grid wrap">
+      <div class="proj__text">
+        <h3 class="proj__name">{p.name}</h3>
+        <p class="proj__cat">{p.category}</p>
+        <p class="proj__desc">{p.description}</p>
+        <p class="proj__tags"><span class="sr-only">Built with </span>{p.tags.join(', ')}</p>
+        <a class="btn btn--ink" href={p.url} target="_blank" rel="noopener">
+          Visit {p.host} <Icon name="arrow-up-right" size={18} />
+        </a>
+      </div>
+
+      <div class="proj__show">
+        <div class="proj__slot slot" data-slot data-grab></div>
+        <a class="shots" data-cover href={p.url} target="_blank" rel="noopener" aria-label={`Open ${p.host} in a new tab`}>
+          <div class="browser">
+            <div class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span>{p.host}</span></div>
+            <div class="browser__view">
+              <Picture
+                src={p.image}
+                formats={['avif']}
+                fallbackFormat="webp"
+                widths={[560, 900, 1300]}
+                sizes="(min-width: 900px) 58vw, 92vw"
+                quality={62}
+                alt={`${p.name} home page on desktop`}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </div>
+          <div class="phone">
+            <Picture
+              src={p.mobile}
+              formats={['avif']}
+              fallbackFormat="webp"
+              widths={[260, 480]}
+              sizes="(min-width: 900px) 13vw, 28vw"
+              quality={60}
+              alt={`${p.name} home page on a phone`}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        </a>
+      </div>
+    </div>
+  </article>
+))}

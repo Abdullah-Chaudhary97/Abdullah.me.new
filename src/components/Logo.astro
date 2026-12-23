@@ -1,0 +1,18 @@
+---
+import { logoPath } from '../data/site';
+interface Props { size?: number; class?: string; stroke?: number; gradient?: boolean; id?: string }
+const { size = 40, class: cls, stroke = 20, gradient = false, id = 'lg' } = Astro.props;
+---
+
+<svg class:list={['logo', cls]} width={size} height={size * (368 / 406)} viewBox="0 0 406 368" fill="none" aria-hidden="true">
+  {gradient && (
+    <defs>
+      <linearGradient id={id} x1="40" y1="20" x2="380" y2="350" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#7ee8fa" />
+        <stop offset=".55" stop-color="#8b7bff" />
+        <stop offset="1" stop-color="#f0abfc" stop-opacity=".2" />
+      </linearGradient>
+    </defs>
+  )}
+  <path d={logoPath} pathLength="1" stroke={gradient ? `url(#${id})` : 'currentColor'} stroke-width={stroke} stroke-linejoin="round" stroke-linecap="round"></path>
+</svg>

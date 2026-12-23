@@ -1,0 +1,34 @@
+---
+import Logo from './Logo.astro';
+import { site, socials } from '../data/site';
+
+const { home = '' } = Astro.props as { home?: string };
+const links = [
+  { href: '#work', label: 'Work' },
+  { href: '#about', label: 'About' },
+  { href: '#stack', label: 'Stack' },
+  { href: '#contact', label: 'Contact' },
+];
+---
+
+<header class="nav" data-nav>
+  <a class="nav__brand" href={`${home}#top`} aria-label={`${site.name}, back to top`}>
+    <Logo size={40} stroke={26} />
+  </a>
+  <nav class="nav__links" aria-label="Primary">
+    {links.map((l) => <a href={home + l.href}>{l.label}</a>)}
+  </nav>
+  <button class="nav__burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu" data-menu-btn>
+    <span></span><span></span>
+  </button>
+</header>
+
+<div class="menu" id="menu" data-menu>
+  <nav class="menu__links" aria-label="Mobile">
+    {links.map((l, i) => <a href={home + l.href} style={`--i:${i}`}>{l.label}</a>)}
+  </nav>
+  <div class="menu__foot">
+    <a href={`mailto:${site.email}`}>{site.email}</a>
+    <div>{socials.map((s) => <a href={s.href} target="_blank" rel="noopener">{s.label}</a>)}</div>
+  </div>
+</div>

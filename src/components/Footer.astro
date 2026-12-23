@@ -1,0 +1,12 @@
+---
+import { site, socials } from '../data/site';
+---
+
+<footer class="footer">
+  <div class="footer__in wrap">
+    <p>© {new Date().getFullYear()} {site.name}</p>
+    <p>It's <span data-clock>--:--</span> in Pakistan</p>
+    <ul>{socials.map((s) => <li><a href={s.href} target="_blank" rel="noopener">{s.label}</a></li>)}</ul>
+    <a href="#top">Back to top</a>
+  </div>
+</footer>

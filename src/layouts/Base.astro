@@ -1,0 +1,61 @@
+---
+import '../styles/global.css';
+import { site, allTech } from '../data/site';
+
+interface Props { title?: string; noindex?: boolean }
+const { title = site.title, noindex = false } = Astro.props;
+const url = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const og = Astro.site ? new URL('/og.jpg', Astro.site).href : '/og.jpg';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  jobTitle: site.role,
+  email: `mailto:${site.email}`,
+  url,
+  sameAs: [site.linkedin, site.github, site.upwork],
+  knowsAbout: allTech.map((t) => t.name),
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={site.description} />
+    <meta name="keywords" content={site.keywords} />
+    <meta name="author" content={site.name} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#0b0f2b" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={site.description} />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${site.name}, ${site.role}`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {url && !noindex && <link rel="canonical" href={url} />}
+    {url && <meta property="og:url" content={url} />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href="/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('rm');
+    </script>
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <a class="skip" href="#work">Skip to work</a>
+    <div class="grounds" data-grounds aria-hidden="true"></div>
+    <canvas class="blocks" data-blocks aria-hidden="true"></canvas>
+    <slot />
+    <script>
+      import '../scripts/app';
+    </script>
+  </body>
+</html>

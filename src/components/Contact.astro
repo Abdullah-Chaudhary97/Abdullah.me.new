@@ -1,0 +1,58 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+
+const links = [
+  { label: 'WhatsApp', href: site.whatsapp, icon: 'siWhatsapp' },
+  { label: 'Upwork', href: site.upwork, icon: 'siUpwork' },
+  { label: 'LinkedIn', href: site.linkedin, icon: 'linkedin' },
+  { label: 'GitHub', href: site.github, icon: 'siGithub' },
+];
+---
+
+<section class="contact" id="contact" data-scene data-shape="bubble" data-ground="#2f4dff">
+  <div class="contact__grid wrap">
+    <div class="contact__left">
+      <h2 class="title">Have a project in mind? Let's talk.</h2>
+      <div class="contact__slot slot" data-slot data-grab></div>
+      <div class="email">
+        <a class="email__link" href={`mailto:${site.email}`}>{site.email}</a>
+        <button class="btn btn--line btn--small" type="button" data-copy={site.email}>
+          <Icon name="copy" size={16} /><span data-copy-label aria-live="polite">Copy</span>
+        </button>
+      </div>
+      <ul class="contact__links">
+        {links.map((l) => (
+          <li><a href={l.href} target="_blank" rel="noopener"><Icon name={l.icon} size={20} />{l.label}</a></li>
+        ))}
+      </ul>
+    </div>
+
+    <form
+      class="form"
+      data-form
+      novalidate
+      data-key={site.emailjs.publicKey}
+      data-service={site.emailjs.serviceId}
+      data-template={site.emailjs.templateId}
+    >
+      <div class="field">
+        <label for="f-name">Your name</label>
+        <input id="f-name" name="from_name" type="text" required autocomplete="name" aria-describedby="e-name" />
+        <p class="field__err" id="e-name" data-msg="Enter your name"></p>
+      </div>
+      <div class="field">
+        <label for="f-email">Your email</label>
+        <input id="f-email" name="email" type="email" required autocomplete="email" aria-describedby="e-email" />
+        <p class="field__err" id="e-email" data-msg="Enter an email address I can reply to"></p>
+      </div>
+      <div class="field">
+        <label for="f-msg">What do you need built?</label>
+        <textarea id="f-msg" name="message" rows="5" required aria-describedby="e-msg"></textarea>
+        <p class="field__err" id="e-msg" data-msg="Write a line or two about your project"></p>
+      </div>
+      <button class="btn btn--ink btn--send" type="submit"><span data-send-label>Send message</span></button>
+      <p class="form__status" role="status" data-status></p>
+    </form>
+  </div>
+</section>

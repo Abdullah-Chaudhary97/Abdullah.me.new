@@ -1,0 +1,33 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+
+const letters = (word: string, offset = 0) => [...word].map((c, i) => ({ c, i: i + offset }));
+const first = letters(site.first.toUpperCase());
+const last = letters(site.last.toUpperCase(), first.length);
+---
+
+<section class="hero" id="top" data-scene data-shape="logo" data-ground="#0b0f2b">
+  <div class="hero__slot slot" data-slot data-grab><span class="slot__hint">Drag to spin</span></div>
+
+  <div class="hero__intro wrap">
+    <p class="hero__lede">
+      I build web products from the first screen to the live server: file converters, rental marketplaces,
+      company websites, government portals. MERN stack developer, Pakistan.
+    </p>
+    <div class="hero__cta">
+      <a class="btn btn--light" href="#work">See the work <Icon name="arrow-down" size={18} /></a>
+      <a class="btn btn--line" href="#contact">Start a project</a>
+    </div>
+  </div>
+
+  <h1 class="hero__name wrap" data-name>
+    <span class="sr-only">{site.name}</span>
+    <span class="hero__line hero__line--back" aria-hidden="true">
+      {first.map((l) => <span class="ch" style={`--i:${l.i}`}>{l.c}</span>)}
+    </span>
+    <span class="hero__line hero__line--front" aria-hidden="true">
+      {last.map((l) => <span class="ch" style={`--i:${l.i}`}>{l.c}</span>)}
+    </span>
+  </h1>
+</section>

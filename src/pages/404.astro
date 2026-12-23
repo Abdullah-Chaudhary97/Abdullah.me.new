@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Icon from '../components/Icon.astro';
+---
+
+<Base title="Page not found | Abdullah Chaudhary" noindex>
+  <Nav home="/" />
+  <main>
+    <section class="lost" id="top" data-scene data-shape="notFound" data-ground="#0b0f2b">
+      <div class="lost__slot slot" data-slot data-grab></div>
+      <div class="lost__text wrap">
+        <h1 class="title">Nothing is built here</h1>
+        <p>This page does not exist or has moved.</p>
+        <a class="btn btn--light" href="/">Go to the home page <Icon name="arrow" size={18} /></a>
+      </div>
+    </section>
+  </main>
+</Base>

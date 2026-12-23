@@ -1,0 +1,25 @@
+---
+import Icon from './Icon.astro';
+import { stack } from '../data/site';
+---
+
+<section class="stack" id="stack" data-scene data-shape="stack" data-ground="#0b0f2b" data-stack>
+  <div class="stack__pin">
+    <div class="stack__grid wrap">
+      <div>
+        <h2 class="title">The stack, top to bottom</h2>
+        <ol class="stack__list">
+          {stack.map((g) => (
+            <li class="layer" data-layer>
+              <h3>{g.group}</h3>
+              <ul>
+                {g.items.map((t) => <li><Icon name={t.icon} size={20} brand /><span>{t.name}</span></li>)}
+              </ul>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div class="stack__slot slot" data-slot data-grab></div>
+    </div>
+  </div>
+</section>

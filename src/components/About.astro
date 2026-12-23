@@ -1,0 +1,20 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+---
+
+<section class="about" id="about" data-scene data-shape="field" data-ground="#0b0f2b">
+  <div class="about__in wrap">
+    <h2 class="about__text" data-words>
+      {`I'm Abdullah, and I work on the whole product. React and Tailwind in the browser. Node.js, Express or Laravel behind it. MongoDB or SQL underneath. AWS in the cloud. I build products people actually use.`
+        .split(' ')
+        .map((w) => <span class="w">{w} </span>)}
+    </h2>
+    <dl class="about__facts">
+      <div><dt>Based in</dt><dd>Pakistan, GMT+5</dd></div>
+      <div><dt>Focus</dt><dd>Web apps, marketplaces and tools</dd></div>
+      <div><dt>Hire</dt><dd><a class="link" href={site.upwork} target="_blank" rel="noopener">Upwork profile <Icon name="arrow-up-right" size={16} /></a></dd></div>
+    </dl>
+  </div>
+  <div class="about__slot slot" data-slot data-fit="width"></div>
+</section>
