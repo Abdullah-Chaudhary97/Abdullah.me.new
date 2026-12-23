@@ -10,6 +10,13 @@ import Footer from '../components/Footer.astro';
 ---
 
 <Base>
+  {/* Fresh visits lay out the hero alone, so its text paints early. The sections
+      below follow one per frame right after, or all at once on the first input.
+      Reloads, back/forward and #links need real positions, so they skip this. */}
+  <script is:inline>
+    if (!location.hash && performance.getEntriesByType('navigation')[0]?.type === 'navigate')
+      document.documentElement.classList.add('boot');
+  </script>
   <Nav />
   <main>
     <Hero />
@@ -20,4 +27,29 @@ import Footer from '../components/Footer.astro';
   </main>
   <a class="btn btn--light hire" href="#contact" data-hire>Start a project</a>
   <Footer />
+  <script is:inline>
+    (() => {
+      const root = document.documentElement;
+      if (!root.classList.contains('boot')) return;
+      const later = [...document.querySelectorAll('main > :not(.hero), .footer')];
+      const inputs = ['wheel', 'touchstart', 'pointerdown', 'keydown', 'scroll'];
+      const all = () => {
+        later.length = 0;
+        root.classList.remove('boot');
+        inputs.forEach((n) => removeEventListener(n, all, true));
+      };
+      const next = () => {
+        if (!later.length) return all();
+        later.shift().classList.add('in');
+        requestAnimationFrame(() => setTimeout(next));
+      };
+      inputs.forEach((n) => addEventListener(n, all, { capture: true, passive: true }));
+      setTimeout(all, 4000); // background tabs never paint
+      try {
+        new PerformanceObserver((_, o) => (o.disconnect(), setTimeout(next, 50))).observe({ type: 'paint', buffered: true });
+      } catch {
+        all();
+      }
+    })();
+  </script>
 </Base>

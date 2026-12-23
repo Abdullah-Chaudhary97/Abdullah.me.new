@@ -1,6 +1,6 @@
 import Lenis from 'lenis';
-import type { Stage } from './blocks/engine';
-import type { ShapeName } from './blocks/shapes';
+import { createStage, type Stage } from './blocks/engine';
+import { getShape, isShape, type ShapeName } from './blocks/shapes';
 
 const root = document.documentElement;
 const reduced = root.classList.contains('rm');
@@ -253,7 +253,6 @@ function initBlocks() {
     clearTimeout(giveUp);
     root.classList.remove('no-gl');
     stage?.dispose();
-    const { createStage } = await import('./blocks/engine');
     stage = await createStage(canvas, { reduced });
     if (stage && look) {
       stage.ground(rgb(look.ground));
@@ -261,9 +260,9 @@ function initBlocks() {
     }
     if (import.meta.env.DEV) (window as unknown as { stage: Stage | null }).stage = stage;
   });
-  import('./blocks/engine')
-    .then(async ({ createStage }) => {
-      stage = await createStage(canvas, { reduced });
+  createStage(canvas, { reduced })
+    .then((made) => {
+      stage = made;
       if (!stage) return void root.classList.add('no-gl');
       if (look) {
         stage.ground(rgb(look.ground));
@@ -279,7 +278,6 @@ function initBlocks() {
       if (import.meta.env.DEV) (window as unknown as { stage: Stage }).stage = stage;
 
       // build the remaining shapes while the visitor reads the first screen
-      const { getShape, isShape } = await import('./blocks/shapes');
       const todo = [...new Set($$('[data-shape]').map((e) => e.dataset.shape!)), 'stack0', 'stack1', 'stack2', 'stack3'].filter(isShape);
       const idle = window.requestIdleCallback ?? ((fn: () => void) => setTimeout(fn, 120));
       const next = () => {
@@ -407,7 +405,8 @@ function initWords() {
     words.forEach((w, i) => w.classList.toggle('on', i < n));
   };
   scrollFns.push(run);
-  run();
+  // measuring it now would force the layout that .boot is putting off
+  if (!root.classList.contains('boot')) run();
 }
 
 /* ───────── contact ───────── */
